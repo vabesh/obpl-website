@@ -2,7 +2,7 @@
 import os
 USE_MODELS = "false"
 USE_SEQUENCE = "true"     # "true": home page plays assets/sequence (pre-rendered flight); "false": WebGL surface   # "true" swaps in the glTF hardware models (assets/models) on desktop
-VER = "90"
+VER = "91"
 OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://orbitbeyond.space"
 # Enquiry forms post to FormSubmit (the service orbitbeyond.com uses), which emails each submission to FORM_TO with a copy to FORM_CC.
@@ -251,7 +251,7 @@ def numbers():
   <div><div class="n">Export-first</div><div class="l">Revenue orientation · NASA, USSF, global</div></div>
 </div>"""
 
-FOUNDERS = [("siba","assets/team-siba.jpg",None,"Siba Prasad","Founder & Director"),
+FOUNDERS = [("siba","assets/team-siba-2.jpg",None,"Siba Prasad","Founder & Director"),
             ("shreya","assets/team-shreya.jpg",None,"Dr. Shreya Santra","Head of Robotics and Autonomy"),
             ("anand","assets/team-anand-2.jpg",None,"Anand Nagesh","Lead, Avionics")]
 ADVISORS = [("sashi","assets/team-sashi.jpg",None,"R. Sashi Sekhar","Head, Propulsion"),

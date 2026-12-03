@@ -114,7 +114,7 @@
 
   /* ---------- team modal ---------- */
   var TEAM = {
-    siba: { img: 'assets/team-siba.jpg', name: 'Siba Prasad', role: 'Founder & Director', tag: 'Leadership', bio: [
+    siba: { img: 'assets/team-siba-2.jpg', name: 'Siba Prasad', role: 'Founder & Director', tag: 'Leadership', bio: [
       'Siba Prasad is Founder and Director of Orbit Beyond Private Limited, the Indian company recognised by DPIIT as a startup in the Aerospace & Defence and Space Technology sector.',
       'A serial entrepreneur and former Director of Finance at ConEdison Communications, educated at NYU Stern, LSE and AIM, he leads the Indian company that engineers the OB1 lander, relay orbiter, surface power, rovers, Helium-3 extraction and lunar AI compute.'] },
     krishnaswamy: { img: 'assets/team-krishnaswamy.jpg', name: 'Dr. M. Krishnaswamy', role: 'Chief Systems Engineer', tag: 'Systems', bio: [
