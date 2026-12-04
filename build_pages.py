@@ -2,7 +2,7 @@
 import os
 USE_MODELS = "false"
 USE_SEQUENCE = "true"     # "true": home page plays assets/sequence (pre-rendered flight); "false": WebGL surface   # "true" swaps in the glTF hardware models (assets/models) on desktop
-VER = "91"
+VER = "92"
 OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://orbitbeyond.space"
 # Enquiry forms post to FormSubmit (the service orbitbeyond.com uses), which emails each submission to FORM_TO with a copy to FORM_CC.
@@ -18,6 +18,11 @@ def form_fields(subject, back):
 # Photos live in assets/news/ and are prepared with:  python tools/news_image.py <photo> <name>
 # The News tab, the /news page and its sitemap entry appear only once this list has at least one post.
 NEWS = [
+    {"slug": "ananth-technologies-mou", "date": "2026-11-18", "tag": "MoU", "place": "Bengaluru Tech Summit 2026",
+     "title": "Orbit Beyond signs MoU with Ananth Technologies",
+     "images": [("assets/news/ananth-technologies-mou.jpg", "Left to right: Siba Prasad, Dr. Subba Rao Pavuluri and DS Govindarajan")],
+     "body": ["Orbit Beyond Private Limited and Ananth Technologies signed a Memorandum of Understanding (MoU) on 18 November 2026.",
+              "In the picture, left to right: Siba Prasad, Founder & Director, Orbit Beyond Private Limited; Dr. Subba Rao Pavuluri, Founder & Chairman, Ananth Technologies; and DS Govindarajan, Director, CoE SpaceTech Foundation."]},
     {"slug": "ananth-technologies-visit", "date": "2026-11-19", "tag": "Visit",
      "title": "Team Orbit Beyond visits Ananth Technologies Limited",
      "images": [("assets/news/ananth-technologies-visit.jpg", "Team Orbit Beyond at Ananth Technologies Limited")],
@@ -512,7 +517,7 @@ def news_post(i, p):
         text = "".join(paras)
     place = " · " + _h.escape(p["place"]) if p.get("place") else ""
     tag = f'<span class="chip">{_h.escape(p["tag"])}</span>' if p.get("tag") else ""
-    cls = "post glass rv" + (" flip" if i % 2 else "") + ("" if imgs else " noimg")
+    cls = "post glass rv" + (" post-alt" if i % 2 else "") + ("" if imgs else " noimg")
     return f"""<article class="{cls}" id="{p['slug']}">{media}<div class="post-body">
     <div class="post-meta">{tag}<span class="post-when"><time datetime="{p['date']}">{news_date(p['date'])}</time>{place}</span></div>
     <h2>{_h.escape(p['title'])}</h2>
