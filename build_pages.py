@@ -2,7 +2,7 @@
 import os
 USE_MODELS = "false"
 USE_SEQUENCE = "true"     # "true": home page plays assets/sequence (pre-rendered flight); "false": WebGL surface   # "true" swaps in the glTF hardware models (assets/models) on desktop
-VER = "92"
+VER = "93"
 OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://orbitbeyond.space"
 # Enquiry forms post to FormSubmit (the service orbitbeyond.com uses), which emails each submission to FORM_TO with a copy to FORM_CC.
@@ -23,7 +23,7 @@ NEWS = [
      "images": [("assets/news/ananth-technologies-mou.jpg", "Left to right: Siba Prasad, Dr. Subba Rao Pavuluri and DS Govindarajan")],
      "body": ["Orbit Beyond Private Limited and Ananth Technologies signed a Memorandum of Understanding (MoU) on 18 November 2026.",
               "In the picture, left to right: Siba Prasad, Founder & Director, Orbit Beyond Private Limited; Dr. Subba Rao Pavuluri, Founder & Chairman, Ananth Technologies; and DS Govindarajan, Director, CoE SpaceTech Foundation."]},
-    {"slug": "ananth-technologies-visit", "date": "2026-11-19", "tag": "Visit",
+    {"slug": "ananth-technologies-visit", "date": "2026-11-05", "tag": "Visit",
      "title": "Team Orbit Beyond visits Ananth Technologies Limited",
      "images": [("assets/news/ananth-technologies-visit.jpg", "Team Orbit Beyond at Ananth Technologies Limited")],
      "body": ["Team Orbit Beyond Private Limited visited Ananth Technologies Limited, engaging in discussions on potential collaboration opportunities and exploring advanced space technology infrastructure.",
