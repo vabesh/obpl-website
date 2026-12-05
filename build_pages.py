@@ -2,7 +2,7 @@
 import os
 USE_MODELS = "false"
 USE_SEQUENCE = "true"     # "true": home page plays assets/sequence (pre-rendered flight); "false": WebGL surface   # "true" swaps in the glTF hardware models (assets/models) on desktop
-VER = "93"
+VER = "94"
 OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://orbitbeyond.space"
 # Enquiry forms post to FormSubmit (the service orbitbeyond.com uses), which emails each submission to FORM_TO with a copy to FORM_CC.
@@ -18,6 +18,10 @@ def form_fields(subject, back):
 # Photos live in assets/news/ and are prepared with:  python tools/news_image.py <photo> <name>
 # The News tab, the /news page and its sitemap entry appear only once this list has at least one post.
 NEWS = [
+    {"slug": "bengaluru-tech-summit-2026", "date": "2026-11-19", "when": "17–19 November 2026", "tag": "Event", "place": "BIEC, Bengaluru",
+     "title": "Team Orbit Beyond at Bengaluru Tech Summit 2026",
+     "images": [("assets/news/bengaluru-tech-summit-2026.jpg", "Team Orbit Beyond at Bengaluru Tech Summit 2026")],
+     "body": ["Team Orbit Beyond at its stall at Bengaluru Tech Summit 2026, held at BIEC, Bengaluru, from 17 to 19 November 2026."]},
     {"slug": "ananth-technologies-mou", "date": "2026-11-18", "tag": "MoU", "place": "Bengaluru Tech Summit 2026",
      "title": "Orbit Beyond signs MoU with Ananth Technologies",
      "images": [("assets/news/ananth-technologies-mou.jpg", "Left to right: Siba Prasad, Dr. Subba Rao Pavuluri and DS Govindarajan")],
@@ -30,7 +34,8 @@ NEWS = [
               "Orbit Beyond, a space technology startup incubated at the Centre of Excellence (CoE), is focused on developing next-generation lunar and planetary mobility systems."]},
 ]
 # Each post: slug (short id for the link /news#slug, never changed once published), date (YYYY-MM-DD), title, body (list of
-# plain-text paragraphs), and optionally tag (label such as Visit, Partnership, Milestone, Event), place (city) and
+# plain-text paragraphs), and optionally tag (label such as Visit, Partnership, Milestone, Event), place (city),
+# when (text shown instead of the date, for events that run over several days; date still decides the order) and
 # images (list of (file, caption); the first is the large photo, any number can follow).
 NEWS = sorted(NEWS, key=lambda p: p["date"], reverse=True)
 
@@ -519,7 +524,7 @@ def news_post(i, p):
     tag = f'<span class="chip">{_h.escape(p["tag"])}</span>' if p.get("tag") else ""
     cls = "post glass rv" + (" post-alt" if i % 2 else "") + ("" if imgs else " noimg")
     return f"""<article class="{cls}" id="{p['slug']}">{media}<div class="post-body">
-    <div class="post-meta">{tag}<span class="post-when"><time datetime="{p['date']}">{news_date(p['date'])}</time>{place}</span></div>
+    <div class="post-meta">{tag}<span class="post-when"><time datetime="{p['date']}">{_h.escape(p.get('when') or news_date(p['date']))}</time>{place}</span></div>
     <h2>{_h.escape(p['title'])}</h2>
     {text}
   </div></article>"""
