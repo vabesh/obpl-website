@@ -2,7 +2,7 @@
 import os
 USE_MODELS = "false"
 USE_SEQUENCE = "true"     # "true": home page plays assets/sequence (pre-rendered flight); "false": WebGL surface   # "true" swaps in the glTF hardware models (assets/models) on desktop
-VER = "96"
+VER = "97"
 OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://orbitbeyond.space"
 # Enquiry forms post to FormSubmit (the service orbitbeyond.com uses), which emails each submission to FORM_TO with a copy to FORM_CC.
@@ -89,7 +89,7 @@ FOOTER = """
       <li><a href="tel:PHONE_TEL">PHONE_SHOW</a></li>
     </ul></div>
     <div><h4>Recognition</h4><ul>
-      <li><a href="/about#recognition">DPIIT Recognised Startup</a></li><li><a href="/about#recognition">Certificate DIPP285038</a></li><li><a href="/about#recognition">Aerospace &amp; Defence · Space Technology</a></li>
+      <li><a href="/about#recognition">DPIIT Recognised Startup</a></li><li><a href="/about#recognition">Certificate DIPP285038</a></li><li><a href="/about#recognition">Aerospace &amp; Defence · Space Technology</a></li><li><a href="/about#ispa">Indian Space Association member</a></li>
     </ul></div>
   </div>
   <div class="footer-bot">
@@ -138,6 +138,7 @@ def ld(name, title, desc):
            "address": {"@type": "PostalAddress", "streetAddress": "2nd Floor, WTC Annexe, Dr. Rajkumar Road, Malleswaram, Rajajinagar",
                        "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560055", "addressCountry": "IN"},
            "identifier": {"@type": "PropertyValue", "propertyID": "DPIIT", "value": "DIPP285038"},
+           "memberOf": {"@type": "Organization", "name": "Indian Space Association", "alternateName": "ISpA", "url": "https://www.ispa.space/"},
            "parentOrganization": {"@type": "Organization", "name": "ORBITBeyond Inc.", "url": "https://orbitbeyond.com/"},
            "knowsAbout": ["Lunar landers", "Lunar relay orbiters", "Lunar rovers", "Lunar surface power", "Lunar night survival", "Helium-3 extraction", "Space technology"]}
     site = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Orbit Beyond India", "inLanguage": "en-IN", "publisher": {"@id": SITE + "/#org"}}
@@ -409,7 +410,16 @@ about_body = f"""
   <div class="rv rv-d2"><div class="eyebrow">Recognition</div><h2>DPIIT <span class="grad">recognised startup.</span></h2>
     <p class="lede" style="margin-top:1.25rem">The certificate is valid for ten years from incorporation, provided turnover in any financial year does not exceed ₹200 crore. It places Orbit Beyond Private Limited inside India's national framework for deep-tech ventures.</p>
     <ul class="cert-pts"><li><i>№</i><div><b>DIPP285038</b><span>Certificate number</span></div></li><li><i>25.9</i><div><b>Issued 25 September 2026</b><span>Valid up to 26 December 2032</span></div></li><li><i>IN</i><div><b>Self-certified sector</b><span>Aeronautics, Aerospace &amp; Defence · Space Technology</span></div></li></ul></div>
-</div></div></section>
+</div>
+<div class="cert cert-alt" id="ispa">
+  <div class="rv"><div class="eyebrow">Membership</div><h2>Indian Space Association <span class="grad">startup member.</span></h2>
+    <p class="lede" style="margin-top:1.25rem">Orbit Beyond is a Startup Member of the Indian Space Association (ISpA), the industry association of India's space sector.</p>
+    <ul class="cert-pts"><li><i>№</i><div><b>SM 121-051226</b><span>Membership number</span></div></li><li><i>5.12</i><div><b>Certificate dated 5 December 2026</b><span>Issued by the Indian Space Association, New Delhi</span></div></li><li><i>IN</i><div><b>Startup Member</b><span>Membership category</span></div></li></ul></div>
+  <div class="cert-card ispa rv rv-d2"><div class="doc"><div class="emblem"></div><div class="gov">Indian Space Association · New Delhi</div><div class="title">Certificate of Membership</div>
+    <div class="body"><b>ORBIT BEYOND</b> is a <b>Startup Member</b> of the <b>Indian Space Association</b>.</div>
+    <div class="row"><div><small>Membership no.</small><strong>SM 121-051226</strong></div><div><small>Date</small><strong>05-12-2026</strong></div></div><div class="stamp">ISpA<br>Startup<br>Member</div></div></div>
+</div>
+</div></section>
 
 {cta("Meet the people behind the programme.", "The founding members and the team behind the programme.", "Meet the team", "/team", "Contact us", "/contact")}
 """
