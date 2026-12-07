@@ -2,7 +2,7 @@
 import os
 USE_MODELS = "false"
 USE_SEQUENCE = "true"     # "true": home page plays assets/sequence (pre-rendered flight); "false": WebGL surface   # "true" swaps in the glTF hardware models (assets/models) on desktop
-VER = "95"
+VER = "96"
 OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://orbitbeyond.space"
 # Enquiry forms post to FormSubmit (the service orbitbeyond.com uses), which emails each submission to FORM_TO with a copy to FORM_CC.
@@ -479,7 +479,7 @@ contact_body = f"""
 <section class="section" style="padding-top:1rem"><div class="wrap"><div class="contact-grid">
   <div style="display:grid;gap:1.1rem">
     <div class="addr glass tilt rv"><div class="k">Corporate office · Bengaluru</div><h3>WTC Annexe</h3><p>2nd Floor, WTC Annexe, Dr. Rajkumar Road, Malleswaram, Rajajinagar, Bengaluru, Karnataka 560055</p><div class="map"><iframe src="https://maps.google.com/maps?q=WTC+Annexe,+Dr.+Rajkumar+Road,+Malleswaram,+Rajajinagar,+Bengaluru,+Karnataka+560055&z=16&output=embed" title="Map: WTC Annexe, Bengaluru" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=WTC+Annexe,+Dr.+Rajkumar+Road,+Malleswaram,+Rajajinagar,+Bengaluru,+Karnataka+560055" target="_blank" rel="noopener">Open in Google Maps {ARROW}</a></div>
-    <div class="addr glass tilt rv rv-d2"><div class="k">Registered office</div><h3>Orbit Beyond Private Limited</h3><p>MIG-A/24, Brit Colony, Nayapalli, Bhubaneswar, Odisha 751012 · CIN U73100OR2022PTC041555</p><p style="margin-top:.6rem"><a href="mailto:dilna.a@orbitbeyond.space,vabesh.behera@orbitbeyond.space">dilna.a@orbitbeyond.space</a> · <a href="tel:{PHONE_TEL}">{PHONE_SHOW}</a></p><p style="margin-top:.6rem">DPIIT recognised startup DIPP285038</p><div class="map"><iframe src="https://maps.google.com/maps?q=MIG-A/24,+Brit+Colony,+Nayapalli,+Bhubaneswar,+Odisha+751012&z=15&output=embed" title="Map: registered office, Bhubaneswar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=MIG-A/24,+Brit+Colony,+Nayapalli,+Bhubaneswar,+Odisha+751012" target="_blank" rel="noopener">Open in Google Maps {ARROW}</a></div>
+    <div class="addr glass tilt rv rv-d2"><div class="k">Registered office</div><h3>Orbit Beyond Private Limited</h3><p>MIG-A/24, Brit Colony, Nayapalli, Bhubaneswar, Odisha 751012 · CIN U73100OR2022PTC041555</p><p style="margin-top:.6rem"><a href="mailto:dilna.a@orbitbeyond.space,vabesh.behera@orbitbeyond.space">dilna.a@orbitbeyond.space</a><br /><a href="tel:{PHONE_TEL}">{PHONE_SHOW}</a></p><p style="margin-top:.6rem">DPIIT recognised startup DIPP285038</p><div class="map"><iframe src="https://maps.google.com/maps?q=MIG-A/24,+Brit+Colony,+Nayapalli,+Bhubaneswar,+Odisha+751012&z=15&output=embed" title="Map: registered office, Bhubaneswar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=MIG-A/24,+Brit+Colony,+Nayapalli,+Bhubaneswar,+Odisha+751012" target="_blank" rel="noopener">Open in Google Maps {ARROW}</a></div>
   </div>
   <form class="form glass rv rv-d1" id="contactForm" action="https://formsubmit.co/{FORM_TO}" method="POST">
     {form_fields("Website enquiry · orbitbeyond.space", "contact?sent=1")}
