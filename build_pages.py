@@ -2,11 +2,14 @@
 import os
 USE_MODELS = "false"
 USE_SEQUENCE = "true"     # "true": home page plays assets/sequence (pre-rendered flight); "false": WebGL surface   # "true" swaps in the glTF hardware models (assets/models) on desktop
-VER = "94"
+VER = "95"
 OUT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://orbitbeyond.space"
 # Enquiry forms post to FormSubmit (the service orbitbeyond.com uses), which emails each submission to FORM_TO with a copy to FORM_CC.
 # FORM_TO has to click the activation link FormSubmit emails on the very first submission; nothing is delivered before that.
+# Company phone: PHONE_TEL is what a tap dials, PHONE_SHOW is what visitors read.
+PHONE_TEL = "+919180826021"
+PHONE_SHOW = "+91 91808 26021"
 FORM_TO = "vabesh.behera@orbitbeyond.space"
 FORM_CC = "dilna.a@orbitbeyond.space"
 def form_fields(subject, back):
@@ -83,6 +86,7 @@ FOOTER = """
       <li><a href="/contact">2nd Floor, WTC Annexe, Dr. Rajkumar Road, Malleswaram, Rajajinagar, Bengaluru 560055</a></li>
       <li><a href="/contact">Regd. office: MIG-A/24, Brit Colony, Nayapalli, Bhubaneswar 751012</a></li>
       <li><a href="mailto:dilna.a@orbitbeyond.space,vabesh.behera@orbitbeyond.space">dilna.a@orbitbeyond.space</a></li>
+      <li><a href="tel:PHONE_TEL">PHONE_SHOW</a></li>
     </ul></div>
     <div><h4>Recognition</h4><ul>
       <li><a href="/about#recognition">DPIIT Recognised Startup</a></li><li><a href="/about#recognition">Certificate DIPP285038</a></li><li><a href="/about#recognition">Aerospace &amp; Defence · Space Technology</a></li>
@@ -100,6 +104,7 @@ FOOTER = """
   </div>
 </div>
 """
+FOOTER = FOOTER.replace("PHONE_TEL", PHONE_TEL).replace("PHONE_SHOW", PHONE_SHOW)
 
 if NEWS:
     NAV = NAV.replace('<li><a href="/team">People</a></li>', '<li><a href="/team">People</a></li>' + chr(10) + '    <li><a href="/news">News</a></li>').replace('<a href="/team">People</a><a href="/contact">', '<a href="/team">People</a><a href="/news">News</a><a href="/contact">')
@@ -129,7 +134,7 @@ def ld(name, title, desc):
            "alternateName": ["ORBITBeyond India", "Orbit Beyond India"], "legalName": "Orbit Beyond Private Limited",
            "url": SITE + "/", "logo": SITE + "/assets/logo-mark.png", "image": SITE + "/assets/social-card.jpg",
            "description": "DPIIT-recognised Indian space technology company engineering lunar infrastructure: the OB1 lunar lander, relay orbiter, lunar power, night survival, long-range rovers, Helium-3 extraction and AI compute.",
-           "foundingDate": "2022-12-27", "email": "dilna.a@orbitbeyond.space", "areaServed": "IN",
+           "foundingDate": "2022-12-27", "email": "dilna.a@orbitbeyond.space", "telephone": PHONE_TEL, "areaServed": "IN",
            "address": {"@type": "PostalAddress", "streetAddress": "2nd Floor, WTC Annexe, Dr. Rajkumar Road, Malleswaram, Rajajinagar",
                        "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560055", "addressCountry": "IN"},
            "identifier": {"@type": "PropertyValue", "propertyID": "DPIIT", "value": "DIPP285038"},
@@ -474,7 +479,7 @@ contact_body = f"""
 <section class="section" style="padding-top:1rem"><div class="wrap"><div class="contact-grid">
   <div style="display:grid;gap:1.1rem">
     <div class="addr glass tilt rv"><div class="k">Corporate office · Bengaluru</div><h3>WTC Annexe</h3><p>2nd Floor, WTC Annexe, Dr. Rajkumar Road, Malleswaram, Rajajinagar, Bengaluru, Karnataka 560055</p><div class="map"><iframe src="https://maps.google.com/maps?q=WTC+Annexe,+Dr.+Rajkumar+Road,+Malleswaram,+Rajajinagar,+Bengaluru,+Karnataka+560055&z=16&output=embed" title="Map: WTC Annexe, Bengaluru" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=WTC+Annexe,+Dr.+Rajkumar+Road,+Malleswaram,+Rajajinagar,+Bengaluru,+Karnataka+560055" target="_blank" rel="noopener">Open in Google Maps {ARROW}</a></div>
-    <div class="addr glass tilt rv rv-d2"><div class="k">Registered office</div><h3>Orbit Beyond Private Limited</h3><p>MIG-A/24, Brit Colony, Nayapalli, Bhubaneswar, Odisha 751012 · CIN U73100OR2022PTC041555</p><p style="margin-top:.6rem"><a href="mailto:dilna.a@orbitbeyond.space,vabesh.behera@orbitbeyond.space">dilna.a@orbitbeyond.space</a> · DPIIT recognised startup DIPP285038</p><div class="map"><iframe src="https://maps.google.com/maps?q=MIG-A/24,+Brit+Colony,+Nayapalli,+Bhubaneswar,+Odisha+751012&z=15&output=embed" title="Map: registered office, Bhubaneswar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=MIG-A/24,+Brit+Colony,+Nayapalli,+Bhubaneswar,+Odisha+751012" target="_blank" rel="noopener">Open in Google Maps {ARROW}</a></div>
+    <div class="addr glass tilt rv rv-d2"><div class="k">Registered office</div><h3>Orbit Beyond Private Limited</h3><p>MIG-A/24, Brit Colony, Nayapalli, Bhubaneswar, Odisha 751012 · CIN U73100OR2022PTC041555</p><p style="margin-top:.6rem"><a href="mailto:dilna.a@orbitbeyond.space,vabesh.behera@orbitbeyond.space">dilna.a@orbitbeyond.space</a> · <a href="tel:{PHONE_TEL}">{PHONE_SHOW}</a></p><p style="margin-top:.6rem">DPIIT recognised startup DIPP285038</p><div class="map"><iframe src="https://maps.google.com/maps?q=MIG-A/24,+Brit+Colony,+Nayapalli,+Bhubaneswar,+Odisha+751012&z=15&output=embed" title="Map: registered office, Bhubaneswar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=MIG-A/24,+Brit+Colony,+Nayapalli,+Bhubaneswar,+Odisha+751012" target="_blank" rel="noopener">Open in Google Maps {ARROW}</a></div>
   </div>
   <form class="form glass rv rv-d1" id="contactForm" action="https://formsubmit.co/{FORM_TO}" method="POST">
     {form_fields("Website enquiry · orbitbeyond.space", "contact?sent=1")}
